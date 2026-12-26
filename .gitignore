@@ -1,0 +1,20 @@
+# build output
+bin/
+obj/
+src/**/bin/
+src/**/obj/
+
+# user-supplied game assembly (never commit it)
+lib/
+*.dll
+*.pdb
+*.exe
+*.zip
+
+# local IDE / OS files
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db

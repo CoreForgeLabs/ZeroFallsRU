@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>RuHook</AssemblyName>
+    <RootNamespace>RuHook</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <NoWarn>CS0168;CS0169;CS0219</NoWarn>
+    <!-- Укажите путь к собственной копии MonoGame.Framework.dll из игры:
+         dotnet build -p:MonoGameFrameworkPath=C:\path\to\MonoGame.Framework.dll
+         Либо положите DLL в lib\MonoGame.Framework.dll (этот каталог не коммитится). -->
+    <MonoGameFrameworkPath Condition="'$(MonoGameFrameworkPath)' == ''">..\..\lib\MonoGame.Framework.dll</MonoGameFrameworkPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="MonoGame.Framework">
+      <HintPath>$(MonoGameFrameworkPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
